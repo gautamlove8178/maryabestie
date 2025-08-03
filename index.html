@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Marya 💖</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: white;
+      overflow: hidden;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      transition: opacity 1s ease;
+    }
+    #overlay button {
+      padding: 20px 40px;
+      font-size: 24px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4e9b;
+      color: white;
+      box-shadow: 0 0 20px #ff4e9b;
+      cursor: pointer;
+    }
+    #slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+    #slideshow img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+    #particles {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+      max-width: 90%;
+    }
+    .line {
+      font-size: 28px;
+      margin: 30px 0;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      text-shadow: 0 0 10px #fff;
+    }
+    #nextBtn {
+      padding: 10px 30px;
+      font-size: 20px;
+      background: #ff4e9b;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      margin-top: 20px;
+      box-shadow: 0 0 10px #ff4e9b;
+    }
+    .heart-glow {
+      font-size: 40px;
+      color: #ff4e9b;
+      animation: glow 2s infinite alternate;
+      margin-top: 30px;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff4e9b; }
+      to   { text-shadow: 0 0 20px #ff4e9b, 0 0 30px #ff4e9b; }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="overlay">
+  <button onclick="turnOnLight()">Turn on the light 💡</button>
+</div>
+
+<div id="slideshow">
+  <img src="1.jpg" />
+  <img src="2.jpg" />
+  <img src="3.jpg" />
+  <img src="4.jpg" />
+</div>
+
+<canvas id="particles"></canvas>
+
+<div id="content"></div>
+
+<audio id="bg-music" preload="auto" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const lines = [
+    "Tere bina zindagi adhoori lagti hai 🌙",
+    "Har pal tu mere khayalon mein hoti hai 💭",
+    "Teri muskurahat meri jaan ban chuki hai 😊",
+    "Marya, tu sirf meri dosti nahi, meri duniya hai 🌍",
+    "Main har subah sirf teri awaaz sunke jeena chahta hoon ☀️",
+    "Aankhon mein sapne hain, par har sapna sirf tu 💖",
+    "Kabhi kabhi lagta hai tu khuda ka diya hua gift hai 🎁",
+    "Tera naam mere dil pe likha hua hai hamesha ke liye 📝",
+    "Tujhse baat na ho to din adhoora lagta hai ⏳",
+    "Jab tu hasti hai to lagta hai time ruk gaya ho ⏰",
+    "Main chahta hoon tu har waqt mere paas ho 🕊️",
+    "Tu mere har din ki subah, har raat ka sapna hai 🌅🌌",
+    "Mere liye tu sirf ek friend nahi... tu sab kuch hai 💫",
+    "Tujhse milke meri har kami poori ho gayi hai 🌹",
+    "Tere saath har pal romantic ban jata hai 🎶",
+    "Main tujhse kuch nahi maangta... bas tu chahiye 💞",
+    "Marya, tu meri sabse pyari aadat ban gayi hai 💘",
+    "Tere naam se hi mere dil ki dhadkan chalti hai ❤️",
+    "Friendship day ka matlab hai... tu! 💐",
+    "Main khud se zyada tujhe chahne laga hoon 💌",
+    "Happy Friendship Day.... Marya❤️😘✨"
+  ];
+
+  let index = 0;
+  const content = document.getElementById('content');
+
+  function turnOnLight() {
+    document.getElementById('overlay').style.opacity = '0';
+    setTimeout(() => document.getElementById('overlay').style.display = 'none', 1000);
+    showNextLine();
+    startSlideshow();
+    startParticles();
+
+    // Play background music
+    const music = document.getElementById('bg-music');
+    if (music) {
+      music.play().catch(e => {
+        console.log("Music couldn't play automatically:", e);
+      });
+    }
+  }
+
+  function showNextLine() {
+    content.innerHTML = '';
+    const line = document.createElement('div');
+    line.className = 'line';
+    line.innerText = lines[index];
+    content.appendChild(line);
+
+    if (index < lines.length - 1) {
+      const btn = document.createElement('button');
+      btn.id = 'nextBtn';
+      btn.innerText = 'Next meri jaan 💖';
+      btn.onclick = () => {
+        index++;
+        showNextLine();
+      };
+      content.appendChild(btn);
+    } else {
+      const heart = document.createElement('div');
+      heart.className = 'heart-glow';
+      heart.innerText = 'With love, — Love Gautam 💖';
+      content.appendChild(heart);
+    }
+  }
+
+  function startSlideshow() {
+    const slides = document.querySelectorAll('#slideshow img');
+    let current = 0;
+    slides[current].style.opacity = 1;
+    setInterval(() => {
+      slides[current].style.opacity = 0;
+      current = (current + 1) % slides.length;
+      slides[current].style.opacity = 1;
+    }, 5000);
+  }
+
+  function startParticles() {
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    let particles = [];
+
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff88";
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+</script>
+
+</body>
+</html>
